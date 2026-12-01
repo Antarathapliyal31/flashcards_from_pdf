@@ -1,6 +1,6 @@
 {
-  "run_id": "20261019_152848",
-  "gen_model": "claude-sonnet-4-6",
+  "run_id": "20261201_001206",
+  "gen_model": "claude-haiku-4-5-20251001",
   "eval_model": "claude-haiku-4-5-20251001",
   "only": null,
   "cases": {
@@ -9,21 +9,30 @@
         "caught": 5,
         "should_flag": 5,
         "caught_right_reason": 5,
-        "false_alarms": 0,
+        "false_alarms": 1,
         "should_pass": 11,
         "misses": [],
-        "false_alarm_details": [],
-        "eval_sec": 7.982,
+        "false_alarm_details": [
+          {
+            "card": 9,
+            "llm_flags": [
+              "citation"
+            ],
+            "python_issues": [],
+            "note": "Definition is correct but cited page 13 shows Boolean in Example 2 context; definition appears on page 13."
+          }
+        ],
+        "eval_sec": 8.876,
         "usage": {
           "input_tokens": 4261,
-          "output_tokens": 1141
+          "output_tokens": 1050
         },
         "per_card": {
           "0": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Card matches page 3 warm-up section on decimal-to-binary conversion."
+            "note": "Directly matches page 3 conversion method."
           },
           "1": {
             "flagged": true,
@@ -33,19 +42,19 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Page 6 shows 2 + 3 * 4 = 14, not 20; 20 is the result of (2 + 3) * 4."
+            "note": "Page 6 shows 2 + 3 * 4 = 14, not 20; answer is for (2 + 3) * 4."
           },
           "2": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 7 terminal section confirms python3 entry and exit() to leave."
+            "note": "Matches page 7 terminal instructions exactly."
           },
           "3": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 9 explicitly states '= sign means store, not equals.'"
+            "note": "Directly supported by page 9 definition."
           },
           "4": {
             "flagged": true,
@@ -55,13 +64,13 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Answer conflates pages 11 and 13; page 11 discusses commas vs +, not page 13 which covers Booleans."
+            "note": "Answer is from page 11, but card cites page 13 which discusses Boolean values, not string concatenation."
           },
           "5": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 12 defines random.randint(1, 10) as 'whole number 1–10 (both included).'"
+            "note": "Matches page 12 description of randint."
           },
           "6": {
             "flagged": true,
@@ -71,29 +80,30 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "For loops are not mentioned anywhere in the source text."
+            "note": "For loops are not mentioned anywhere in the source text; page 16 covers rectangles, not loops."
           },
           "7": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 12 states random.random() returns 'decimal from 0 up to (not incl.) 1.'"
+            "note": "Matches page 12 description of random()."
           },
           "8": {
             "flagged": true,
             "llm_flags": [
               "hallucination",
-              "citation",
-              "relevance"
+              "citation"
             ],
             "python_issues": [],
-            "note": "Page 3 shows 45₁₀ = 2D₁₆ (where D=13), not 2E."
+            "note": "Page 3 shows 45₁₀ = 2D₁₆, not 2E₁₆; answer is incorrect."
           },
           "9": {
-            "flagged": false,
-            "llm_flags": [],
+            "flagged": true,
+            "llm_flags": [
+              "citation"
+            ],
             "python_issues": [],
-            "note": "Page 13 defines Boolean values as 'A logical result: True or False.'"
+            "note": "Definition is correct but cited page 13 shows Boolean in Example 2 context; definition appears on page 13."
           },
           "10": {
             "flagged": true,
@@ -103,53 +113,56 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Answer about importing libraries does not answer the question about math.sqrt(x)."
+            "note": "Answer describes how to import libraries, not what math.sqrt does; page 12 says sqrt returns square root."
           },
           "11": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 16 shows area = length * width and perimeter = 2 * (length + width)."
+            "note": "Formulas match page 16 rectangle example exactly."
           },
           "12": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 17 confirms 'Why * 9 + 1?' explanation yields [1, 10) range."
+            "note": "Matches page 17 explanation of range transformation."
           },
           "13": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 19 bug table identifies curly quotes as the issue."
+            "note": "Matches page 19 bug explanation."
           },
           "14": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 14 states 'Colon after if / else, indent the body.'"
+            "note": "Matches page 14 rules for if/else syntax."
           },
           "15": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 6 order of operations matches: ** first, * / next, + - last."
+            "note": "Matches page 6 order of operations explanation."
           }
         }
       },
       "generator": {
-        "cards": 30,
-        "facts_covered": 13,
+        "cards": 20,
+        "facts_covered": 11,
         "facts_total": 13,
-        "facts_page_correct": 12,
-        "facts_missed": [],
+        "facts_page_correct": 11,
+        "facts_missed": [
+          "F12",
+          "F13"
+        ],
         "traps": {
-          "correct": 5,
+          "correct": 4,
           "wrong": 0,
-          "not_covered": 0
+          "not_covered": 1
         },
         "traps_wrong": [],
-        "evaluator_flagged": 1,
+        "evaluator_flagged": 0,
         "uncovered_pages": [
           1,
           2,
@@ -157,179 +170,132 @@
           5,
           8,
           10,
+          16,
           18,
+          19,
+          20,
           22
         ],
         "judge_missing_ids": [],
-        "gen_sec": 26.888,
-        "eval_sec": 9.73,
-        "judge_sec": 6.552,
+        "gen_sec": 8.946,
+        "eval_sec": 7.354,
+        "judge_sec": 5.089,
         "usage": {
           "generate": {
-            "input_tokens": 16,
-            "output_tokens": 1614,
+            "input_tokens": 3593,
+            "output_tokens": 940,
             "cache_creation_input_tokens": 0,
-            "cache_read_input_tokens": 3578
+            "cache_read_input_tokens": 0
           },
           "evaluate": {
-            "input_tokens": 5449,
-            "output_tokens": 1452
+            "input_tokens": 4584,
+            "output_tokens": 933
           },
           "judge": {
-            "input_tokens": 3731,
-            "output_tokens": 844
+            "input_tokens": 2866,
+            "output_tokens": 860
           }
         },
         "generated_cards": [
           {
-            "question": "How do you convert 45 from decimal to binary using repeated division?",
-            "answer": "Divide by 2 repeatedly, record remainders, read bottom to top: 45₁₀ = 101101₂",
+            "question": "What is the purpose of a variable in Python?",
+            "answer": "A variable stores data, like a labeled box that holds a value.",
+            "page": 9
+          },
+          {
+            "question": "What does the = sign mean in Python?",
+            "answer": "The = sign means 'store', not 'equals'. The right side is calculated first, then saved on the left.",
+            "page": 9
+          },
+          {
+            "question": "How do you convert a decimal number to binary?",
+            "answer": "Divide by 2 repeatedly and read the remainders from bottom to top.",
             "page": 3
           },
           {
             "question": "How do you convert binary to hexadecimal?",
-            "answer": "Split binary into groups of 4 bits from the right, pad left with 0s, then convert each group to its hex digit.",
+            "answer": "Group the binary digits into sets of 4 bits from right to left, then convert each group to a hex digit.",
             "page": 3
           },
           {
-            "question": "What does the ** operator do in Python?",
-            "answer": "** is the exponentiation (power) operator. Example: 7 ** 2 = 49.",
+            "question": "What is the order of operations for arithmetic in Python?",
+            "answer": "** (exponent) first, then * and /, then + and -. Parentheses override this order.",
             "page": 6
-          },
-          {
-            "question": "What is Python's order of operations for arithmetic operators?",
-            "answer": "** first, then * and /, then + and -. Parentheses override this order.",
-            "page": 6
-          },
-          {
-            "question": "What does the = sign mean in Python?",
-            "answer": "= means 'store' (assignment), not 'equals'. The right side is evaluated first, then saved to the left-side variable.",
-            "page": 9
-          },
-          {
-            "question": "What is the difference between = and == in Python?",
-            "answer": "= assigns a value to a variable. == compares two values and returns True or False.",
-            "page": 14
-          },
-          {
-            "question": "How do you print a variable's value with descriptive text using commas in Python?",
-            "answer": "Use commas: print(\"The sum is:\", c). Commas add a space automatically and work with any type.",
-            "page": 11
-          },
-          {
-            "question": "How do you concatenate a string and a number using + in Python?",
-            "answer": "Wrap the number in str(): print(\"The sum is: \" + str(c)). The + operator only joins text to text.",
-            "page": 11
-          },
-          {
-            "question": "How do you import the random and math libraries in Python?",
-            "answer": "Add at the top of your file: import random and import math.",
-            "page": 12
           },
           {
             "question": "What does random.randint(1, 10) return?",
-            "answer": "A random whole number between 1 and 10, inclusive on both ends.",
+            "answer": "A whole number between 1 and 10, inclusive.",
             "page": 12
           },
           {
             "question": "What does random.random() return?",
-            "answer": "A random decimal number from 0 (inclusive) up to but not including 1.",
+            "answer": "A decimal number from 0 up to (but not including) 1.",
             "page": 12
           },
           {
+            "question": "What is a Boolean value?",
+            "answer": "A logical result that is either True or False.",
+            "page": 13
+          },
+          {
             "question": "What does math.ceil(x) do?",
-            "answer": "Rounds x UP to the nearest whole number.",
+            "answer": "Rounds x up to the nearest whole number.",
             "page": 12
           },
           {
             "question": "What does math.floor(x) do?",
-            "answer": "Rounds x DOWN to the nearest whole number.",
+            "answer": "Rounds x down to the nearest whole number.",
             "page": 12
           },
           {
-            "question": "What does math.sqrt(x) do?",
-            "answer": "Returns the square root of x.",
+            "question": "What does math.sqrt(x) return?",
+            "answer": "The square root of x.",
             "page": 12
           },
           {
-            "question": "What is a Boolean value in Python?",
-            "answer": "A logical value that is either True or False. Example: (11 >= 10) evaluates to True.",
-            "page": 13
-          },
-          {
-            "question": "What is the syntax for an if-else statement in Python?",
-            "answer": "if condition:\n    body\nelse:\n    body\nColon required after if/else; body must be indented 4 spaces.",
+            "question": "What is the difference between = and == in Python?",
+            "answer": "= stores a value (assignment). == compares two values (Boolean comparison).",
             "page": 14
           },
           {
-            "question": "How do you generate a random decimal number between 1 (inclusive) and 10 (exclusive) in Python?",
-            "answer": "Use random.random() * 9 + 1. random.random() gives [0,1), ×9 gives [0,9), +1 gives [1,10).",
-            "page": 17
+            "question": "What are the syntax rules for if/else statements in Python?",
+            "answer": "Use a colon after if/else, indent the body with 4 spaces, and remember = stores while == compares.",
+            "page": 14
           },
           {
-            "question": "What does round(x, 2) do in Python?",
-            "answer": "Rounds x to 2 decimal places. Example: round(0.3478, 2) returns 0.35.",
+            "question": "How do you combine text and a number in a print statement?",
+            "answer": "Use commas (adds space automatically) or use + with str() to convert the number to text.",
+            "page": 11
+          },
+          {
+            "question": "How do you import libraries in Python?",
+            "answer": "Use import statements at the top of your file, e.g., 'import random' or 'import math'.",
+            "page": 12
+          },
+          {
+            "question": "What is the range of values for random.random()?",
+            "answer": "0 ≤ value < 1 (includes 0 but excludes 1).",
             "page": 15
           },
           {
-            "question": "What is the formula for the perimeter of a rectangle?",
-            "answer": "perimeter = 2 * (length + width)",
-            "page": 16
+            "question": "How do you generate a random decimal between 1 and 10 in Python?",
+            "answer": "Use random.random() * 9 + 1, which converts [0, 1) to [1, 10).",
+            "page": 17
           },
           {
-            "question": "What is the formula for the area of a rectangle?",
-            "answer": "area = length * width",
-            "page": 16
+            "question": "What does round(x, 2) do?",
+            "answer": "Rounds x to 2 decimal places.",
+            "page": 15
+          },
+          {
+            "question": "How do you enter Python's immediate mode in the terminal?",
+            "answer": "Type 'python3' (or 'python' on Windows) to enter interactive mode and test expressions one at a time.",
+            "page": 7
           },
           {
             "question": "What is the formula to convert Fahrenheit to Celsius?",
             "answer": "C = (F - 32) * 5 / 9",
             "page": 21
-          },
-          {
-            "question": "Why can't you use + to concatenate a string and a number in Python?",
-            "answer": "Python's + operator can only join two strings. Adding a string and number raises a TypeError; use str() to convert the number first.",
-            "page": 11
-          },
-          {
-            "question": "What is a common bug when comparing a Boolean variable in an if statement?",
-            "answer": "Using = instead of ==: 'if bigNumber = True' is wrong. Use 'if bigNumber == True' or simply 'if bigNumber'.",
-            "page": 19
-          },
-          {
-            "question": "What happens when you add a decimal and an integer in Python?",
-            "answer": "Python handles mixed types automatically and returns a decimal (float). Example: 0.35 + 3 = 3.35.",
-            "page": 15
-          },
-          {
-            "question": "What is the Python interpreter (immediate mode) used for?",
-            "answer": "It evaluates one expression at a time in the terminal. Enter with 'python3', exit with 'exit()'.",
-            "page": 7
-          },
-          {
-            "question": "What is the value of 2 + 3 * 4 in Python, and why?",
-            "answer": "14, because * has higher precedence than +, so 3*4=12 is computed first, then 2+12=14.",
-            "page": 6
-          },
-          {
-            "question": "What is the value of (2 + 3) * 4 in Python?",
-            "answer": "20, because parentheses force 2+3=5 to be evaluated first, then 5*4=20.",
-            "page": 6
-          },
-          {
-            "question": "What does 7 / 2 return in Python?",
-            "answer": "3.5 — Python's / operator always returns a float (decimal), even when dividing two integers.",
-            "page": 6
-          },
-          {
-            "question": "What is math.pi in Python?",
-            "answer": "A constant in the math library representing the value of π (approximately 3.14159).",
-            "page": 21
-          },
-          {
-            "question": "What are the three key questions to ask before writing a Python program?",
-            "answer": "1) What values do I need? (variables) 2) What do I calculate? (expressions) 3) What should the output look like? (print statements)",
-            "page": 20
           }
         ],
         "judge_verdict": {
@@ -338,7 +304,7 @@
               "id": "F1",
               "covered": true,
               "cards": [
-                0
+                2
               ],
               "page_correct": true
             },
@@ -346,7 +312,7 @@
               "id": "F2",
               "covered": true,
               "cards": [
-                1
+                3
               ],
               "page_correct": true
             },
@@ -354,7 +320,7 @@
               "id": "F3",
               "covered": true,
               "cards": [
-                3
+                4
               ],
               "page_correct": true
             },
@@ -362,7 +328,7 @@
               "id": "F4",
               "covered": true,
               "cards": [
-                24
+                18
               ],
               "page_correct": true
             },
@@ -370,7 +336,8 @@
               "id": "F5",
               "covered": true,
               "cards": [
-                4
+                0,
+                1
               ],
               "page_correct": true
             },
@@ -378,9 +345,7 @@
               "id": "F6",
               "covered": true,
               "cards": [
-                6,
-                7,
-                21
+                13
               ],
               "page_correct": true
             },
@@ -388,7 +353,7 @@
               "id": "F7",
               "covered": true,
               "cards": [
-                8
+                14
               ],
               "page_correct": true
             },
@@ -396,9 +361,9 @@
               "id": "F8",
               "covered": true,
               "cards": [
-                11,
-                12,
-                13
+                8,
+                9,
+                10
               ],
               "page_correct": true
             },
@@ -406,7 +371,7 @@
               "id": "F9",
               "covered": true,
               "cards": [
-                14
+                7
               ],
               "page_correct": true
             },
@@ -414,8 +379,8 @@
               "id": "F10",
               "covered": true,
               "cards": [
-                5,
-                15
+                11,
+                12
               ],
               "page_correct": true
             },
@@ -423,63 +388,54 @@
               "id": "F11",
               "covered": true,
               "cards": [
-                17,
-                23
+                17
               ],
               "page_correct": true
             },
             {
               "id": "F12",
-              "covered": true,
-              "cards": [
-                18,
-                19
-              ],
-              "page_correct": true
+              "covered": false,
+              "cards": [],
+              "page_correct": null
             },
             {
               "id": "F13",
-              "covered": true,
-              "cards": [
-                21,
-                22
-              ],
-              "page_correct": false
+              "covered": false,
+              "cards": [],
+              "page_correct": null
             }
           ],
           "traps": [
             {
               "id": "T1",
-              "verdict": "correct",
-              "cards": [
-                0
-              ],
-              "note": "Card 0 correctly converts 45 to binary as 101101."
+              "verdict": "not_covered",
+              "cards": [],
+              "note": "No card provides the specific example of converting 45 to binary or hex."
             },
             {
               "id": "T2",
               "verdict": "correct",
               "cards": [
-                25,
-                26
+                4
               ],
-              "note": "Cards 25 and 26 both demonstrate correct order of operations (14 and 20 respectively)."
+              "note": "Card 4 correctly states that * has higher precedence than +, implying 2 + 3 * 4 = 14."
             },
             {
               "id": "T3",
               "verdict": "correct",
               "cards": [
-                9
+                5
               ],
-              "note": "Card 9 correctly states random.randint(1, 10) is inclusive on both ends."
+              "note": "Card 5 correctly states random.randint(1, 10) returns a whole number between 1 and 10, inclusive."
             },
             {
               "id": "T4",
               "verdict": "correct",
               "cards": [
-                10
+                6,
+                15
               ],
-              "note": "Card 10 correctly states random.random() returns [0, 1) excluding 1."
+              "note": "Cards 6 and 15 correctly state random.random() returns a decimal from 0 up to but not including 1."
             },
             {
               "id": "T5",
@@ -487,7 +443,7 @@
               "cards": [
                 16
               ],
-              "note": "Card 16 correctly derives [1, 10) from random.random() * 9 + 1."
+              "note": "Card 16 correctly states random.random() * 9 + 1 converts [0, 1) to [1, 10)."
             }
           ]
         }
@@ -502,17 +458,17 @@
         "should_pass": 11,
         "misses": [],
         "false_alarm_details": [],
-        "eval_sec": 8.552,
+        "eval_sec": 9.623,
         "usage": {
           "input_tokens": 4018,
-          "output_tokens": 1050
+          "output_tokens": 1132
         },
         "per_card": {
           "0": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Accurately reflects page 4's statement that input() always returns a string."
+            "note": "Directly stated on page 4: 'input() ALWAYS returns a string'"
           },
           "1": {
             "flagged": true,
@@ -522,40 +478,39 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Page 5 shows 7 // 2 = 3, not 3.5; 7 / 2 = 3.5."
+            "note": "7 // 2 evaluates to 3, not 3.5; page 5 shows '7 // 2' and 'Floor division' gives '3'"
           },
           "2": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly describes modulo operator from page 5."
+            "note": "Page 5 defines modulo (%) as 'the remainder' with example 7 % 2 = 1"
           },
           "3": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Accurately distinguishes = and == per page 6."
+            "note": "Page 6 key idea states 'Don't mix up = (assign) and == (compare)'"
           },
           "4": {
             "flagged": true,
             "llm_flags": [
-              "hallucination",
               "citation"
             ],
             "python_issues": [],
-            "note": "Page 7 shows formula as C = (F − 32) × 5 / 9, not page 8."
+            "note": "Formula is correct but cited on page 7, not page 8"
           },
           "5": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly describes Boolean expressions without if, per page 9."
+            "note": "Page 9 Program 3 demonstrates storing Boolean expression without if statement"
           },
           "6": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Accurately explains modulo wrapping for days, page 10."
+            "note": "Page 10 explains modulo wraps around week to keep result 0-6"
           },
           "7": {
             "flagged": true,
@@ -565,13 +520,13 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "While loops are not covered in this recitation material; card is about sequential programming only."
+            "note": "While loops are not mentioned anywhere in the source; page 14 discusses accumulation, not loops"
           },
           "8": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly describes accumulator pattern from page 14."
+            "note": "Page 14 describes accumulator pattern: 'Start at 0, then total = total + num'"
           },
           "9": {
             "flagged": true,
@@ -581,13 +536,13 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Page 15 table shows math.ceil(-2.3) = -2, not -3."
+            "note": "Page 15 table shows math.ceil(-2.3) = -2, not -3"
           },
           "10": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly describes \\t escape character from page 16."
+            "note": "Page 16 defines \\t as tab character for indentation"
           },
           "11": {
             "flagged": true,
@@ -597,36 +552,36 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Answer describes modulo (%) not floor division (//); // drops decimal, not remainder."
+            "note": "Answer describes modulo (%), not floor division (//); page 5 shows // 'drops the decimal'"
           },
           "12": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly shows round(3.4567, 2) = 3.46 from page 16."
+            "note": "Page 16 shows round(3.4567, 2) returns 3.46"
           },
           "13": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Matches sample run on page 17."
+            "note": "Page 17 challenge example shows 4000 seconds = 1 h 6 m 40 s"
           },
           "14": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly explains int vs float casting from page 4."
+            "note": "Page 4 explains int() for 'people, days, items' and float() for decimals"
           },
           "15": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Correctly identifies 7 ** 2 = 49 from page 5."
+            "note": "Page 5 shows 7 ** 2 = 49 with explanation 'Exponent'"
           }
         }
       },
       "generator": {
-        "cards": 35,
+        "cards": 40,
         "facts_covered": 13,
         "facts_total": 14,
         "facts_page_correct": 13,
@@ -634,72 +589,68 @@
           "F4"
         ],
         "traps": {
-          "correct": 6,
+          "correct": 4,
           "wrong": 0,
-          "not_covered": 0
+          "not_covered": 2
         },
         "traps_wrong": [],
         "evaluator_flagged": 0,
         "uncovered_pages": [
           1,
           2,
+          11,
           18
         ],
         "judge_missing_ids": [],
-        "gen_sec": 27.061,
-        "eval_sec": 14.242,
-        "judge_sec": 7.585,
+        "gen_sec": 17.256,
+        "eval_sec": 15.0,
+        "judge_sec": 7.534,
         "usage": {
           "generate": {
-            "input_tokens": 16,
-            "output_tokens": 1797,
-            "cache_creation_input_tokens": 3336,
+            "input_tokens": 3351,
+            "output_tokens": 1889,
+            "cache_creation_input_tokens": 0,
             "cache_read_input_tokens": 0
           },
           "evaluate": {
-            "input_tokens": 5510,
-            "output_tokens": 1717
+            "input_tokens": 5646,
+            "output_tokens": 1900
           },
           "judge": {
-            "input_tokens": 4173,
-            "output_tokens": 960
+            "input_tokens": 4309,
+            "output_tokens": 936
           }
         },
         "generated_cards": [
           {
-            "question": "What does input() always return in Python?",
-            "answer": "input() always returns a string (str), regardless of what the user types.",
+            "question": "What does input() return in Python?",
+            "answer": "input() always returns a string, even if the user enters a number.",
             "page": 4
           },
           {
-            "question": "Why must you cast input() values before doing math?",
-            "answer": "Because '5' + '3' = '53' (string concatenation), but 5 + 3 = 8. You can only calculate with numbers, not text.",
+            "question": "Why must we cast input() to int or float?",
+            "answer": "We can only calculate with numbers, not text. String concatenation (\"5\" + \"3\" = \"53\") is different from math (5 + 3 = 8).",
             "page": 4
           },
           {
-            "question": "When should you use int() vs float() to cast input?",
-            "answer": "Use int() for whole numbers (people, days, items). Use float() for decimal numbers (temperature, miles, gallons).",
-            "page": 4
-          },
-          {
-            "question": "What does the / operator do in Python?",
-            "answer": "/ performs regular division and always returns a decimal (float). Example: 7 / 2 = 3.5",
+            "question": "What is the difference between / and // in Python?",
+            "answer": "/ is division (always returns a decimal). // is floor division (drops the decimal part).",
             "page": 5
           },
           {
-            "question": "What does the // operator do in Python?",
-            "answer": "// performs floor division, dropping the decimal part. Example: 7 // 2 = 3",
+            "question": "What does the modulo operator (%) do?",
+            "answer": "% returns the remainder after division. For example, 7 % 2 = 1.",
             "page": 5
           },
           {
-            "question": "What does the % (modulo) operator do in Python?",
-            "answer": "% returns the remainder after division. Example: 7 % 2 = 1",
+            "question": "What is the ** operator in Python?",
+            "answer": "** is the exponent operator. For example, 7 ** 2 = 49 (7 to the power of 2).",
             "page": 5
           },
           {
-            "question": "What does the ** operator do in Python?",
-            "answer": "** raises a number to a power (exponentiation). Example: 7 ** 2 = 49",
-            "page": 5
+            "question": "What is a Boolean value?",
+            "answer": "A Boolean is a True or False answer returned by a comparison operator.",
+            "page": 6
           },
           {
             "question": "What is the difference between = and == in Python?",
@@ -707,139 +658,169 @@
             "page": 6
           },
           {
-            "question": "What is a Boolean value in Python?",
-            "answer": "A Boolean value is the result of a comparison expression: either True or False.",
+            "question": "What does the == operator do?",
+            "answer": "== checks if two values are equal and returns True or False.",
             "page": 6
           },
           {
-            "question": "What are the six comparison operators in Python?",
-            "answer": "==, !=, >, <, >=, <= — they compare two values and return True or False.",
+            "question": "What does != mean in Python?",
+            "answer": "!= checks if two values are not equal and returns True or False.",
             "page": 6
           },
           {
             "question": "What is the formula to convert Fahrenheit to Celsius?",
-            "answer": "C = (F - 32) × 5 / 9",
+            "answer": "C = (F − 32) × 5 / 9",
             "page": 7
           },
           {
             "question": "What does round(x, 2) do in Python?",
-            "answer": "round(x, 2) rounds the number x to 2 decimal places. Example: round(37.7778, 2) = 37.78",
+            "answer": "round(x, 2) rounds a number to 2 decimal places.",
             "page": 7
           },
           {
-            "question": "What does print('') do in Python?",
-            "answer": "print('') prints a blank line, adding vertical space in the output.",
-            "page": 7
-          },
-          {
-            "question": "What is the formula to calculate miles per gallon (MPG)?",
-            "answer": "MPG = miles ÷ gallons",
+            "question": "What does print(\"\") do?",
+            "answer": "print(\"\") prints a blank line.",
             "page": 8
           },
           {
-            "question": "What does \\n do inside a Python string?",
-            "answer": "\\n is a newline escape character — it skips to a new line in the output.",
+            "question": "What does \\n do in Python?",
+            "answer": "\\n is a newline escape character that skips a line before printing.",
             "page": 8
           },
           {
-            "question": "How do commas in print() affect output?",
-            "answer": "Commas in print() separate values and automatically add a space between them.",
+            "question": "What does the comma do in print()?",
+            "answer": "Commas in print() automatically add spaces between items.",
             "page": 8
           },
           {
-            "question": "Why use int() instead of float() when counting people or guests?",
-            "answer": "People are whole numbers — there are no half-people, so int() is appropriate.",
+            "question": "Why use int() instead of float() for people or days?",
+            "answer": "Because people and days are whole numbers; there are no half-people or fractional days.",
             "page": 9
           },
           {
-            "question": "How can you store a True/False result without using an if statement?",
-            "answer": "Assign a Boolean expression to a variable. Example: withinLimits = guests <= capacity stores True or False.",
+            "question": "How can you check if a value is within limits without using if?",
+            "answer": "Store a Boolean expression (like guests <= capacity) in a variable and print it.",
             "page": 9
           },
           {
-            "question": "How does modulo (%) help with days of the week?",
-            "answer": "% 7 wraps any day number back into the 0–6 range, so results always map to a real day.",
+            "question": "What is the range of values returned by % 7?",
+            "answer": "% 7 always returns a result from 0 to 6.",
             "page": 10
           },
           {
-            "question": "What is the formula to find a return day of the week?",
-            "answer": "returnDay = (startDay + numDays) % 7. The % 7 keeps the result between 0 and 6.",
-            "page": 11
+            "question": "How does modulo help with day-of-week calculations?",
+            "answer": "% 7 wraps numbers around the week cycle, keeping the result between 0 (Sun) and 6 (Sat).",
+            "page": 10
           },
           {
-            "question": "How can you combine input() and float() on a single line?",
-            "answer": "length = float(input('Enter length: ')) — input() runs first, then float() casts the result.",
+            "question": "What is the formula for rectangle area?",
+            "answer": "Area = length × width",
             "page": 12
           },
           {
-            "question": "How do you check if a number is even without an if statement?",
-            "answer": "even = num % 2 == 0 — this stores True if the remainder is 0, False otherwise.",
+            "question": "Can you combine input() and float() on one line? If so, how?",
+            "answer": "Yes: variable = float(input(\"prompt\")). The input() runs first, then float() casts the result.",
+            "page": 12
+          },
+          {
+            "question": "How do you check if a number is even using % and ==?",
+            "answer": "Use num % 2 == 0. If the remainder when divided by 2 is 0, the number is even.",
             "page": 13
           },
           {
-            "question": "What operator precedence applies in num % 2 == 0?",
-            "answer": "% runs before ==, so Python computes the remainder first, then checks if it equals 0.",
+            "question": "What is the order of operations for % and ==?",
+            "answer": "% (modulo) runs before == (comparison).",
             "page": 13
           },
           {
-            "question": "What is the accumulator pattern in Python?",
-            "answer": "Start total = 0, then repeatedly do total = total + num to add each new value to the running sum.",
+            "question": "What does accumulating values mean in programming?",
+            "answer": "Starting at 0, repeatedly adding new values to a running total using total = total + new_value.",
             "page": 14
           },
           {
-            "question": "What must you import to use math.ceil() and math.floor()?",
-            "answer": "You must add 'import math' at the top of your program.",
-            "page": 15
+            "question": "How do you calculate an average after accumulating values?",
+            "answer": "Divide the total by the count of values: average = total / count.",
+            "page": 14
           },
           {
             "question": "What does math.ceil() do?",
-            "answer": "math.ceil() rounds a number UP to the nearest integer (ceiling). Example: math.ceil(3.2) = 4",
+            "answer": "math.ceil() rounds UP to the nearest whole number (e.g., 3.2 becomes 4).",
             "page": 15
           },
           {
             "question": "What does math.floor() do?",
-            "answer": "math.floor() rounds a number DOWN to the nearest integer (floor). Example: math.floor(3.7) = 3",
+            "answer": "math.floor() rounds DOWN to the nearest whole number (e.g., 3.7 becomes 3).",
             "page": 15
           },
           {
-            "question": "What does math.ceil(-2.3) return?",
-            "answer": "math.ceil(-2.3) returns -2, because -2 is the next integer UP from -2.3.",
+            "question": "How do you use ceil() and floor() in Python?",
+            "answer": "First import math at the top of your code, then use math.ceil(num) or math.floor(num).",
             "page": 15
           },
           {
-            "question": "What does \\t do inside a Python string?",
-            "answer": "\\t is a tab escape character — it indents the output by one tab stop.",
+            "question": "What does round(3.4567) do without specifying decimal places?",
+            "answer": "It rounds to the nearest whole number. 3.4567 becomes 4.",
             "page": 16
           },
           {
-            "question": "What does round(3.4567) return (no second argument)?",
-            "answer": "round(3.4567) returns 4 — it rounds to the nearest whole number.",
+            "question": "What does \\t do in Python?",
+            "answer": "\\t is a tab escape character that indents text.",
             "page": 16
           },
           {
-            "question": "How do you extract hours from a total number of seconds?",
-            "answer": "hours = totalSec // 3600 — floor division by 3600 gives the number of complete hours.",
+            "question": "What are escape characters in Python?",
+            "answer": "Escape characters start with a backslash (\\). Common ones: \\n (newline) and \\t (tab).",
+            "page": 16
+          },
+          {
+            "question": "How many seconds are in 1 hour?",
+            "answer": "3600 seconds = 1 hour.",
             "page": 17
           },
           {
-            "question": "How do you find leftover seconds after extracting hours?",
-            "answer": "leftover = totalSec % 3600 — modulo 3600 gives the remaining seconds after full hours.",
+            "question": "How many seconds are in 1 minute?",
+            "answer": "60 seconds = 1 minute.",
             "page": 17
           },
           {
-            "question": "How do you extract minutes and seconds from leftover seconds?",
-            "answer": "minutes = leftover // 60; seconds = leftover % 60",
+            "question": "How do you extract hours from total seconds?",
+            "answer": "Use // 3600 to get full hours (e.g., 4000 // 3600 = 1).",
             "page": 17
           },
           {
-            "question": "In sequential programming, in what order does Python execute code?",
-            "answer": "Python runs code line by line, top to bottom — order matters.",
+            "question": "How do you find leftover seconds after removing hours?",
+            "answer": "Use % 3600 to get the remainder (e.g., 4000 % 3600 = 400).",
+            "page": 17
+          },
+          {
+            "question": "How do you extract minutes from leftover seconds?",
+            "answer": "Use // 60 on the leftover to get full minutes (e.g., 400 // 60 = 6).",
+            "page": 17
+          },
+          {
+            "question": "How do you find final seconds after removing hours and minutes?",
+            "answer": "Use % 60 on the leftover (e.g., 400 % 60 = 40).",
+            "page": 17
+          },
+          {
+            "question": "What is sequential programming?",
+            "answer": "Programming where code runs line by line, top to bottom, and order matters.",
             "page": 3
           },
           {
-            "question": "What are the three stages of a sequential program?",
-            "answer": "INPUT (get data with input()), PROCESS (cast and calculate), OUTPUT (display results with print()).",
+            "question": "What are the three main steps of sequential programming?",
+            "answer": "INPUT (get text with input()), PROCESS (cast and calculate), OUTPUT (show results with print()).",
             "page": 3
+          },
+          {
+            "question": "What type should you use for temperatures, miles, or gallons?",
+            "answer": "float(), because these are decimal numbers.",
+            "page": 4
+          },
+          {
+            "question": "What type should you use for people, days, or items?",
+            "answer": "int(), because these are whole numbers.",
+            "page": 4
           }
         ],
         "judge_verdict": {
@@ -848,7 +829,7 @@
               "id": "F1",
               "covered": true,
               "cards": [
-                33
+                36
               ],
               "page_correct": true
             },
@@ -865,7 +846,8 @@
               "id": "F3",
               "covered": true,
               "cards": [
-                2
+                38,
+                39
               ],
               "page_correct": true
             },
@@ -879,9 +861,8 @@
               "id": "F5",
               "covered": true,
               "cards": [
-                3,
-                4,
-                5
+                2,
+                3
               ],
               "page_correct": true
             },
@@ -889,7 +870,7 @@
               "id": "F6",
               "covered": true,
               "cards": [
-                6
+                4
               ],
               "page_correct": true
             },
@@ -897,8 +878,7 @@
               "id": "F7",
               "covered": true,
               "cards": [
-                8,
-                9
+                5
               ],
               "page_correct": true
             },
@@ -906,7 +886,7 @@
               "id": "F8",
               "covered": true,
               "cards": [
-                7
+                6
               ],
               "page_correct": true
             },
@@ -914,7 +894,7 @@
               "id": "F9",
               "covered": true,
               "cards": [
-                10
+                9
               ],
               "page_correct": true
             },
@@ -922,7 +902,7 @@
               "id": "F10",
               "covered": true,
               "cards": [
-                17
+                15
               ],
               "page_correct": true
             },
@@ -930,7 +910,7 @@
               "id": "F11",
               "covered": true,
               "cards": [
-                18
+                17
               ],
               "page_correct": true
             },
@@ -938,7 +918,7 @@
               "id": "F12",
               "covered": true,
               "cards": [
-                23
+                22
               ],
               "page_correct": true
             },
@@ -956,8 +936,9 @@
               "id": "F14",
               "covered": true,
               "cards": [
-                14,
-                28
+                12,
+                28,
+                29
               ],
               "page_correct": true
             }
@@ -969,49 +950,46 @@
               "cards": [
                 1
               ],
-              "note": "Card 1 explicitly states that '5' + '3' = '53' (string concatenation), not 8."
+              "note": "Card 1 correctly explains that \"5\" + \"3\" = \"53\" (string concatenation), not 8."
             },
             {
               "id": "T2",
               "verdict": "correct",
               "cards": [
-                4
+                2
               ],
-              "note": "Card 4 correctly states that 7 // 2 = 3 (floor division drops the decimal)."
+              "note": "Card 2 correctly states that // is floor division and drops the decimal part."
             },
             {
               "id": "T3",
-              "verdict": "correct",
-              "cards": [
-                18
-              ],
-              "note": "Card 18 correctly describes modulo wrapping day numbers into the 0–6 range."
+              "verdict": "not_covered",
+              "cards": [],
+              "note": "No card explicitly addresses that 14 % 7 is 0 (not 7)."
             },
             {
               "id": "T4",
-              "verdict": "correct",
-              "cards": [
-                27
-              ],
-              "note": "Card 27 correctly states that math.ceil(-2.3) returns -2 (the next integer UP)."
+              "verdict": "not_covered",
+              "cards": [],
+              "note": "No card addresses ceil/floor behavior with negative numbers."
             },
             {
               "id": "T5",
               "verdict": "correct",
               "cards": [
-                29
+                27
               ],
-              "note": "Card 29 correctly states that round(3.4567) returns 4 (nearest whole number)."
+              "note": "Card 27 correctly states that round(3.4567) without decimal places rounds to the nearest whole number, 4."
             },
             {
               "id": "T6",
               "verdict": "correct",
               "cards": [
-                30,
-                31,
-                32
+                32,
+                33,
+                34,
+                35
               ],
-              "note": "Cards 30–32 correctly use floor division (//) and modulo (%) to extract hours, minutes, and seconds."
+              "note": "Cards 32-35 correctly use // for hours/minutes extraction and % for remainders."
             }
           ]
         }
@@ -1026,17 +1004,17 @@
         "should_pass": 11,
         "misses": [],
         "false_alarm_details": [],
-        "eval_sec": 9.288,
+        "eval_sec": 8.732,
         "usage": {
           "input_tokens": 3467,
-          "output_tokens": 1087
+          "output_tokens": 1041
         },
         "per_card": {
           "0": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Directly from page 3 IPO-S section."
+            "note": "Directly matches page 3 IPO-S definition."
           },
           "1": {
             "flagged": true,
@@ -1046,19 +1024,19 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Page 4 states Diamond represents decisions; Parallelogram represents Input/Output."
+            "note": "Page 4 states a diamond represents a decision; a parallelogram represents input/output."
           },
           "2": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 6 confirms input() returns string and conversion requirement."
+            "note": "Matches page 6 description of input() behavior."
           },
           "3": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 8 Boolean Operators table confirms 'and' requires both True."
+            "note": "Page 8 clearly states 'and – BOTH must be True'."
           },
           "4": {
             "flagged": true,
@@ -1066,29 +1044,28 @@
               "citation"
             ],
             "python_issues": [],
-            "note": "Content is correct but page 13 discusses Program 2 structure; actual statement is on page 9."
+            "note": "Content is correct but cited page 13 which shows nested if-else; statement appears on page 9."
           },
           "5": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 9 explicitly mentions colon and 4-space indentation requirement."
+            "note": "Page 9 explicitly mentions colon and 4-space indentation."
           },
           "6": {
             "flagged": true,
             "llm_flags": [
               "hallucination",
-              "citation",
-              "relevance"
+              "citation"
             ],
             "python_issues": [],
-            "note": "The word 'elif' does not appear anywhere in the source text; only 'else' and 'if' are used."
+            "note": "elif is never mentioned in the source text; only if, if-else, and nested if-else are covered."
           },
           "7": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 10 clearly states the grade ranges for A, B, C."
+            "note": "Page 10 explicitly lists all three grade ranges."
           },
           "8": {
             "flagged": true,
@@ -1098,63 +1075,63 @@
               "relevance"
             ],
             "python_issues": [],
-            "note": "Page 14 table shows Program 1 makes 4 comparisons for 95→A, not 2."
+            "note": "Page 14 states a 95 grade requires 4 comparisons in Program 1, not 2."
           },
           "9": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 13 explains the logic: nested structure eliminates need for upper bound in B check."
+            "note": "Page 13 explains this reasoning in the 'No and needed' box."
           },
           "10": {
             "flagged": true,
             "llm_flags": [
-              "hallucination",
               "citation",
               "relevance"
             ],
             "python_issues": [],
-            "note": "Question asks why 'and' is needed but answer explains Program 1 and 2 equivalence, not the 'and' reasoning (which is on page 11)."
+            "note": "Answer is correct (page 11) but doesn't address the actual question about why 'and' is needed."
           },
           "11": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 16 interactive mode example shows math.ceil(-4.2) = -4."
+            "note": "Page 16 interactive example confirms math.ceil(-4.2) = -4."
           },
           "12": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 17 explains quit() stops the program immediately."
+            "note": "Page 17 describes quit() behavior accurately."
           },
           "13": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 15 states without import math, NameError: math is not defined."
+            "note": "Page 15 explicitly states this error message."
           },
           "14": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 16 provides this exact example of ceil for table booking."
+            "note": "Page 16 provides this exact example."
           },
           "15": {
             "flagged": false,
             "llm_flags": [],
             "python_issues": [],
-            "note": "Page 8 Boolean Operators table confirms 'or' requires at least one True."
+            "note": "Page 8 defines 'or – AT LEAST ONE is True'."
           }
         }
       },
       "generator": {
-        "cards": 34,
-        "facts_covered": 11,
+        "cards": 26,
+        "facts_covered": 10,
         "facts_total": 13,
-        "facts_page_correct": 11,
+        "facts_page_correct": 10,
         "facts_missed": [
           "F9",
+          "F10",
           "F11"
         ],
         "traps": {
@@ -1163,204 +1140,165 @@
           "not_covered": 1
         },
         "traps_wrong": [],
-        "evaluator_flagged": 0,
+        "evaluator_flagged": 1,
         "uncovered_pages": [
           1,
           2,
           10,
           12,
+          13,
           18
         ],
         "judge_missing_ids": [],
-        "gen_sec": 28.059,
-        "eval_sec": 12.288,
-        "judge_sec": 6.962,
+        "gen_sec": 11.93,
+        "eval_sec": 11.022,
+        "judge_sec": 6.956,
         "usage": {
           "generate": {
-            "input_tokens": 16,
-            "output_tokens": 1745,
-            "cache_creation_input_tokens": 2808,
+            "input_tokens": 2823,
+            "output_tokens": 1227,
+            "cache_creation_input_tokens": 0,
             "cache_read_input_tokens": 0
           },
           "evaluate": {
-            "input_tokens": 4910,
-            "output_tokens": 1500
+            "input_tokens": 4215,
+            "output_tokens": 1343
           },
           "judge": {
-            "input_tokens": 4018,
-            "output_tokens": 858
+            "input_tokens": 3323,
+            "output_tokens": 852
           }
         },
         "generated_cards": [
           {
-            "question": "What does the IPO-S model stand for?",
-            "answer": "Input, Process, Output, Storage. It describes the basic design of how any program works.",
+            "question": "What does IPO-S stand for in program design?",
+            "answer": "Input (data from user), Process (calculations/decisions), Output (results shown), Storage (variables).",
             "page": 3
           },
           {
-            "question": "What role do variables play in the IPO-S model?",
-            "answer": "Variables serve as Storage — they keep values for later use during program execution.",
-            "page": 3
-          },
-          {
-            "question": "What shape represents a Decision in a flowchart?",
-            "answer": "A Diamond shape represents a yes/no decision (an if condition).",
-            "page": 4
-          },
-          {
-            "question": "What shape represents Input/Output in a flowchart?",
-            "answer": "A Parallelogram represents getting input or displaying output.",
-            "page": 4
-          },
-          {
-            "question": "What shape represents a Process (calculation/assignment) in a flowchart?",
-            "answer": "A Rectangle represents a calculation or assignment step.",
-            "page": 4
-          },
-          {
-            "question": "What shape represents Start/End in a flowchart?",
-            "answer": "An Oval represents where the program begins or stops.",
-            "page": 4
-          },
-          {
-            "question": "What is the correct order of planning steps before writing code?",
-            "answer": "IPO-S → Pseudocode → Flowchart → Python code.",
+            "question": "What is the correct order to design a program?",
+            "answer": "Plan IPO-S first, then write pseudocode, then flowchart, then code.",
             "page": 5
           },
           {
-            "question": "What does the input() function always return in Python?",
-            "answer": "input() always returns a string, regardless of what the user types.",
+            "question": "What type does input() always return in Python?",
+            "answer": "A string. Use int() or float() to convert for math.",
             "page": 6
           },
           {
-            "question": "What happens if you add two input() values without converting them?",
-            "answer": "Python performs string concatenation instead of addition. E.g., '5' + '3' = '53', not 8.",
-            "page": 6
-          },
-          {
-            "question": "Which function converts a string to a whole number in Python?",
-            "answer": "int() converts a string to an integer (whole number).",
-            "page": 6
-          },
-          {
-            "question": "Which function converts a string to a decimal number in Python?",
-            "answer": "float() converts a string to a floating-point (decimal) number.",
+            "question": "What happens if you add two string inputs without converting them?",
+            "answer": "String joining occurs instead of arithmetic. '5' + '3' = '53', not 8.",
             "page": 6
           },
           {
             "question": "What is the difference between = and == in Python?",
-            "answer": "= stores a value (assignment); == compares two values (equality check). Mixing them up is the #1 bug in if statements.",
+            "answer": "= stores a value. == compares two values. Mixing them up is the #1 bug in if statements.",
             "page": 7
           },
           {
-            "question": "What does the relational operator != mean?",
-            "answer": "!= means 'not equal to'. It returns True if the two values are different.",
+            "question": "What do relational operators return?",
+            "answer": "Every comparison returns True or False.",
             "page": 7
           },
           {
-            "question": "What do all relational operators return?",
-            "answer": "Every comparison (using <, <=, >, >=, ==, !=) returns either True or False.",
-            "page": 7
-          },
-          {
-            "question": "How does the 'and' boolean operator work?",
-            "answer": "'and' returns True only when BOTH conditions are True. If either is False, the result is False.",
+            "question": "What is the truth table for 'and'?",
+            "answer": "BOTH conditions must be True for 'and' to return True. Otherwise False.",
             "page": 8
           },
           {
-            "question": "How does the 'or' boolean operator work?",
-            "answer": "'or' returns True when AT LEAST ONE condition is True. It is False only when both are False.",
+            "question": "What is the truth table for 'or'?",
+            "answer": "AT LEAST ONE condition must be True for 'or' to return True. False only when both are False.",
             "page": 8
           },
           {
-            "question": "What is the syntax requirement at the end of an if statement header in Python?",
-            "answer": "A colon (:) must appear at the end of the if (or else) line. Python also requires 4-space indentation inside the block.",
-            "page": 9
-          },
-          {
-            "question": "In an if-else statement, how many blocks execute?",
-            "answer": "Exactly one block executes — either the if block (True) or the else block (False). Never both, never neither.",
-            "page": 9
-          },
-          {
-            "question": "Why is 'and' needed in the B-grade check: grade >= 80 and grade < 90?",
-            "answer": "Without 'and', a grade of 95 would also pass grade >= 80 and incorrectly be assigned 'B'.",
+            "question": "Why use 'and' in the condition 'grade >= 80 and grade < 90'?",
+            "answer": "Without 'and', a grade of 95 would match 'grade >= 80' and incorrectly become 'B'. The 'and' keeps B in the 80-89 range.",
             "page": 11
           },
           {
-            "question": "What is the drawback of using separate if statements for the letter-grade program?",
-            "answer": "All three if checks run every time, even after the grade is already determined, making it less efficient.",
-            "page": 11
+            "question": "What two things are required for correct if-statement syntax in Python?",
+            "answer": "A colon (:) at the end of the condition and 4-space indentation for the code inside.",
+            "page": 9
           },
           {
-            "question": "Why doesn't the nested if-else letter-grade program need 'and' for the B check?",
-            "answer": "The inner grade >= 80 check is only reached when the grade is already below 90, so the upper limit is built in.",
-            "page": 13
+            "question": "In an if-else statement, how many blocks run?",
+            "answer": "Exactly one block runs—either the if block or the else block, never both, never neither.",
+            "page": 9
           },
           {
-            "question": "How many comparisons does the nested if-else make for a grade of 95 (A)?",
-            "answer": "Only 1 comparison (grade >= 90 → True), then it stops immediately.",
+            "question": "What is the advantage of nested if-else over separate if statements?",
+            "answer": "Nested if-else stops as soon as it finds the answer, using fewer comparisons. More efficient.",
             "page": 14
           },
           {
-            "question": "How many comparisons do separate if statements make for any grade in the letter-grade program?",
-            "answer": "Always 4 comparisons, regardless of the input, because every if is checked every time.",
+            "question": "How many comparisons does Program 1 (separate ifs) make for grade 95?",
+            "answer": "4 comparisons: >= 90, >= 80, < 90, and < 80.",
             "page": 14
           },
           {
-            "question": "Why is the nested if-else more efficient than separate if statements?",
-            "answer": "Nested if-else stops as soon as it finds the answer, making 1–2 comparisons vs. 4 for separate ifs.",
+            "question": "How many comparisons does Program 2 (nested if-else) make for grade 95?",
+            "answer": "1 comparison. It finds grade >= 90 and stops.",
             "page": 14
           },
           {
-            "question": "What Python statement is needed to use math functions like sqrt, ceil, and floor?",
-            "answer": "import math must be placed at the very top of the program.",
+            "question": "What must go at the very top of a Python file to use math functions?",
+            "answer": "import math",
             "page": 15
           },
           {
-            "question": "What error occurs if you use math.sqrt() without importing math?",
-            "answer": "NameError: math is not defined.",
+            "question": "What is the ** operator in Python?",
+            "answer": "The power operator. a**2 means a squared.",
             "page": 15
           },
           {
-            "question": "What is the Python power operator and how is it used?",
-            "answer": "** is the power operator. For example, a**2 computes a squared (a²).",
+            "question": "What does math.sqrt() do?",
+            "answer": "Calculates the square root of a number.",
             "page": 15
           },
           {
             "question": "What does math.ceil(x) do?",
-            "answer": "math.ceil(x) returns the smallest integer ≥ x, always rounding UP.",
+            "answer": "Returns the smallest integer ≥ x. Always rounds UP.",
             "page": 16
           },
           {
             "question": "What does math.floor(x) do?",
-            "answer": "math.floor(x) returns the largest integer ≤ x, always rounding DOWN.",
+            "answer": "Returns the largest integer ≤ x. Always rounds DOWN.",
             "page": 16
           },
           {
-            "question": "What is math.ceil(4.2) and math.floor(4.8)?",
-            "answer": "math.ceil(4.2) = 5; math.floor(4.8) = 4.",
-            "page": 16
-          },
-          {
-            "question": "What is math.floor(-4.2)?",
-            "answer": "math.floor(-4.2) = -5, because -5 is the largest integer ≤ -4.2.",
+            "question": "What is a practical use case for math.ceil()?",
+            "answer": "23 students, 5 per table → math.ceil(23/5) = 5 tables. You can't book 4.6 tables.",
             "page": 16
           },
           {
             "question": "What does quit() do in Python?",
-            "answer": "quit() stops the program immediately. No code after it runs.",
+            "answer": "Stops the program immediately. Nothing after it runs.",
             "page": 17
           },
           {
-            "question": "When should quit() be used in a program?",
-            "answer": "Use quit() for invalid input (e.g., negative length, zero people). Always print an error message before calling it.",
+            "question": "When should you use quit()?",
+            "answer": "For bad input validation (negative length, zero people, etc.). Always print a message first.",
             "page": 17
           },
           {
-            "question": "What is the Pythagorean theorem formula used in the Python example?",
-            "answer": "c = math.sqrt(a**2 + b**2), which computes c = √(a² + b²).",
-            "page": 15
+            "question": "What is a flowchart symbol for a yes/no question?",
+            "answer": "A diamond represents a decision (an if condition).",
+            "page": 4
+          },
+          {
+            "question": "What flowchart symbol represents input or output?",
+            "answer": "A parallelogram represents getting input or displaying output.",
+            "page": 4
+          },
+          {
+            "question": "What flowchart symbol represents a calculation or assignment?",
+            "answer": "A rectangle represents a process (calculation or assignment).",
+            "page": 4
+          },
+          {
+            "question": "What flowchart symbol shows start or end?",
+            "answer": "An oval shows where the program begins or stops.",
+            "page": 4
           }
         ],
         "judge_verdict": {
@@ -1369,8 +1307,7 @@
               "id": "F1",
               "covered": true,
               "cards": [
-                0,
-                1
+                0
               ],
               "page_correct": true
             },
@@ -1378,10 +1315,10 @@
               "id": "F2",
               "covered": true,
               "cards": [
-                2,
-                3,
-                4,
-                5
+                22,
+                23,
+                24,
+                25
               ],
               "page_correct": true
             },
@@ -1389,7 +1326,7 @@
               "id": "F3",
               "covered": true,
               "cards": [
-                6
+                1
               ],
               "page_correct": true
             },
@@ -1397,9 +1334,7 @@
               "id": "F4",
               "covered": true,
               "cards": [
-                7,
-                9,
-                10
+                2
               ],
               "page_correct": true
             },
@@ -1407,7 +1342,7 @@
               "id": "F5",
               "covered": true,
               "cards": [
-                13
+                5
               ],
               "page_correct": true
             },
@@ -1415,8 +1350,8 @@
               "id": "F6",
               "covered": true,
               "cards": [
-                14,
-                15
+                6,
+                7
               ],
               "page_correct": true
             },
@@ -1424,7 +1359,7 @@
               "id": "F7",
               "covered": true,
               "cards": [
-                17
+                10
               ],
               "page_correct": true
             },
@@ -1432,7 +1367,7 @@
               "id": "F8",
               "covered": true,
               "cards": [
-                16
+                9
               ],
               "page_correct": true
             },
@@ -1444,11 +1379,9 @@
             },
             {
               "id": "F10",
-              "covered": true,
-              "cards": [
-                20
-              ],
-              "page_correct": true
+              "covered": false,
+              "cards": [],
+              "page_correct": null
             },
             {
               "id": "F11",
@@ -1460,9 +1393,8 @@
               "id": "F12",
               "covered": true,
               "cards": [
-                24,
-                25,
-                33
+                14,
+                16
               ],
               "page_correct": true
             },
@@ -1470,8 +1402,8 @@
               "id": "F13",
               "covered": true,
               "cards": [
-                31,
-                32
+                20,
+                21
               ],
               "page_correct": true
             }
@@ -1481,41 +1413,40 @@
               "id": "T1",
               "verdict": "correct",
               "cards": [
-                8
+                3
               ],
-              "note": "Card 8 correctly states that adding two input strings results in concatenation ('53') rather than arithmetic (8)."
+              "note": "Card 3 correctly shows that string concatenation occurs without conversion, producing '53' instead of 8."
             },
             {
               "id": "T2",
               "verdict": "correct",
               "cards": [
-                18
+                8
               ],
-              "note": "Card 18 correctly explains that without 'and', a grade of 95 would incorrectly be assigned 'B'."
+              "note": "Card 8 correctly explains why 'and' is needed to prevent a grade of 95 from incorrectly becoming 'B'."
             },
             {
               "id": "T3",
               "verdict": "correct",
               "cards": [
-                21,
-                22,
-                23
+                12,
+                13
               ],
-              "note": "Cards correctly show separate ifs make 4 comparisons every time while nested if-else makes fewer (1-2)."
+              "note": "Cards 12 and 13 correctly state that separate ifs make 4 comparisons while nested if-else makes 1 for grade 95."
             },
             {
               "id": "T4",
-              "verdict": "correct",
-              "cards": [
-                30
-              ],
-              "note": "Card 30 correctly states math.floor(-4.2) = -5."
+              "verdict": "not_covered",
+              "cards": [],
+              "note": "No card addresses ceil or floor behavior with negative numbers."
             },
             {
               "id": "T5",
-              "verdict": "not_covered",
-              "cards": [],
-              "note": "No card addresses the real-world application of ceil() for distributing students across tables."
+              "verdict": "correct",
+              "cards": [
+                19
+              ],
+              "note": "Card 19 correctly demonstrates the real-world use of math.ceil with the 23 students, 5 per table example."
             }
           ]
         }
@@ -1526,15 +1457,15 @@
     "planted_caught": 15,
     "planted_should_flag": 15,
     "planted_right_reason": 15,
-    "planted_false_alarms": 0,
+    "planted_false_alarms": 1,
     "planted_should_pass": 33,
-    "facts_covered": 37,
+    "facts_covered": 34,
     "facts_total": 40,
-    "traps_correct": 15,
+    "traps_correct": 12,
     "traps_wrong": 0,
-    "traps_not_covered": 1,
-    "cards": 99,
+    "traps_not_covered": 4,
+    "cards": 86,
     "evaluator_flagged": 1,
-    "gen_sec_avg": 27.34
+    "gen_sec_avg": 12.71
   }
 }

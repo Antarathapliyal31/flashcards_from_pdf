@@ -15,9 +15,9 @@ SUMMARIES = PROJECT_ROOT / "summaries"
 KEY_POINTS = PROJECT_ROOT / "key-points"
 EVALS = PROJECT_ROOT / "evals"
 SESSIONS = PROJECT_ROOT / ".claude" / "sessions"
-
-GEN_MODEL = "claude-sonnet-4-6"
+GEN_MODEL = "claude-haiku-4-5-20251001"
 EVALUATOR_MODEL = "claude-haiku-4-5-20251001"
+
 
 MAX_ANSWER_CHARS = 240
 MAX_SUMMARY_SECTIONS = 7
